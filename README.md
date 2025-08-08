@@ -4,7 +4,7 @@ This repository contains all the projects I've completed while learning and buil
 
 ## Contents
 
-- **Titanic Survival Prediction** — Classic Kaggle project on binary classification  
+- **Titanic Survival Prediction** — Classic Kaggle project on classification  
 - … and more as I continue learning!
 
 ## Goals
