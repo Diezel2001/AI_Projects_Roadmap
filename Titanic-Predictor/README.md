@@ -2,6 +2,7 @@
 
 This project predicts Titanic passenger survival using the Kaggle dataset: [Titanic Competition](https://www.kaggle.com/competitions/titanic).
 
+
 ## What I Did
 
 - **Data Cleaning & Feature Engineering:**  
@@ -16,15 +17,28 @@ This project predicts Titanic passenger survival using the Kaggle dataset: [Tita
   - Evaluated using validation accuracy and precision.  
   - Generated predictions and submission files for each model.
 
+
 ## Tools Used
 
 - Python  
 - pandas  
 - scikit-learn  
-- Jupyter Notebook  
+- Jupyter Notebook 
+
 
 ## Results
 
+- .csv files are results submitted to Kaggle
 - Achieved a **public leaderboard accuracy of 76.315%**.  
 - Comparing models helped identify effective approaches and set a solid baseline.
+
+
+## Prerequisites
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+
+|
 

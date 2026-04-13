@@ -1,0 +1,110 @@
+/**
+ * @file sklearn_guide.dox
+ * @brief Beginner-friendly scikit-learn documentation and usage guide
+ *
+ * @details
+ * This file explains scikit-learn fundamentals, core concepts, and usage syntax.
+ * Includes simplified theory for traditional machine learning.
+ *
+ * --------------------------------------------------------------------------
+ * SECTION 1: WHAT IS SCIKIT-LEARN?
+ * --------------------------------------------------------------------------
+ * - scikit-learn (sklearn) is a Python library for machine learning.
+ * - Provides:
+ *    - Data preprocessing tools
+ *    - Model training & evaluation
+ *    - Many algorithms for classification, regression, clustering, etc.
+ * - Works mainly on **structured/tabular data** but also supports text & images.
+ *
+ * --------------------------------------------------------------------------
+ * SECTION 2: MAIN WORKFLOW IN SKLEARN
+ * --------------------------------------------------------------------------
+ * 1. Import dataset (or load from sklearn datasets).
+ * 2. Preprocess data:
+ *    - Handle missing values
+ *    - Scale/normalize features
+ *    - Encode categorical variables
+ * 3. Split dataset into training & testing sets.
+ * 4. Choose a model (e.g., LogisticRegression, RandomForest).
+ * 5. Train model using `.fit(X_train, y_train)`.
+ * 6. Predict using `.predict(X_test)`.
+ * 7. Evaluate accuracy using `metrics` like accuracy_score, confusion_matrix.
+ *
+ * --------------------------------------------------------------------------
+ * SECTION 3: IMPORTANT ALGORITHMS
+ * --------------------------------------------------------------------------
+ * 1. Logistic Regression:
+ *    - For binary/multi-class classification.
+ *    - Outputs probabilities using a sigmoid/softmax function.
+ *
+ * 2. Random Forest:
+ *    - Ensemble of decision trees.
+ *    - Uses majority vote for classification or average for regression.
+ *    - Good for non-linear relationships and mixed feature types.
+ *
+ * 3. Support Vector Machines (SVM):
+ *    - Finds a decision boundary (hyperplane) that best separates classes.
+ *
+ * 4. K-Nearest Neighbors (KNN):
+ *    - Classifies based on the majority class of k closest points.
+ *
+ * 5. Decision Tree:
+ *    - Splits data based on feature thresholds to create classification rules.
+ *
+ * --------------------------------------------------------------------------
+ * SECTION 4: THEORY SIMPLIFIED
+ * --------------------------------------------------------------------------
+ * Loss/Cost Functions:
+ * - Measure "how wrong" predictions are.
+ * - Classification: Logistic loss, hinge loss.
+ * - Regression: Mean Squared Error (MSE), Mean Absolute Error (MAE).
+ *
+ * Model Training:
+ * - Find parameters that minimize loss using optimization methods.
+ *
+ * Overfitting:
+ * - Model learns training data too well but fails on new data.
+ * - Fix: cross-validation, regularization, more data.
+ *
+ * --------------------------------------------------------------------------
+ * SECTION 5: EXAMPLE CODE
+ * --------------------------------------------------------------------------
+ * @code
+ * from sklearn.datasets import load_iris
+ * from sklearn.model_selection import train_test_split
+ * from sklearn.linear_model import LogisticRegression
+ * from sklearn.metrics import accuracy_score
+ *
+ * # Load dataset
+ * data = load_iris()
+ * X, y = data.data, data.target
+ *
+ * # Split into train/test sets
+ * X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+ *
+ * # Create model
+ * model = LogisticRegression(max_iter=200)
+ *
+ * # Train
+ * model.fit(X_train, y_train)
+ *
+ * # Predict
+ * y_pred = model.predict(X_test)
+ *
+ * # Evaluate
+ * acc = accuracy_score(y_test, y_pred)
+ * print("Accuracy:", acc)
+ * @endcode
+ *
+ * --------------------------------------------------------------------------
+ * SECTION 6: USEFUL FUNCTIONS
+ * --------------------------------------------------------------------------
+ * - train_test_split(): splits data into training & test sets.
+ * - StandardScaler(): scales features to standard normal distribution.
+ * - accuracy_score(): measures classification accuracy.
+ * - confusion_matrix(): shows correct & incorrect predictions.
+ * - cross_val_score(): evaluates model with k-fold cross-validation.
+ *
+ * --------------------------------------------------------------------------
+ * END OF DOCUMENT
+ */

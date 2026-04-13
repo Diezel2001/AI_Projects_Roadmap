@@ -1,0 +1,118 @@
+/** 
+ * @file pytorch_guide.dox
+ * @brief Beginner-friendly PyTorch documentation and usage guide
+ *
+ * @details
+ * This file explains PyTorch fundamentals, core concepts, and usage syntax.
+ * Includes simplified theory for deep learning and machine learning with PyTorch.
+ *
+ * --------------------------------------------------------------------------
+ * SECTION 1: WHAT IS PYTORCH?
+ * --------------------------------------------------------------------------
+ * - PyTorch is an open-source deep learning framework.
+ * - Used for building, training, and deploying neural networks.
+ * - Supports CPU and GPU acceleration.
+ * - Uses a "define-by-run" approach: computation graphs are built dynamically.
+ *
+ * --------------------------------------------------------------------------
+ * SECTION 2: MAIN COMPONENTS
+ * --------------------------------------------------------------------------
+ * 1. Tensors:
+ *    - Multi-dimensional arrays (like NumPy) but can run on GPU.
+ *    - Created with:
+ *      @code
+ *      import torch
+ *      x = torch.tensor([[1, 2], [3, 4]], dtype=torch.float32)
+ *      @endcode
+ *    - Common methods: `.to(device)`, `.view()`, `.reshape()`, `.item()`.
+ *
+ * 2. Autograd:
+ *    - PyTorch can automatically compute gradients.
+ *    - Enable gradient tracking:
+ *      @code
+ *      x = torch.tensor([2.0], requires_grad=True)
+ *      @endcode
+ *
+ * 3. nn.Module:
+ *    - Base class for all neural network models.
+ *    - Define layers in `__init__`, forward pass in `forward()` method.
+ *
+ * --------------------------------------------------------------------------
+ * SECTION 3: DEEP LEARNING WORKFLOW
+ * --------------------------------------------------------------------------
+ * 1. Load data (e.g., CIFAR-10, MNIST) using `torchvision.datasets`.
+ * 2. Create a model (class inheriting from `nn.Module`).
+ * 3. Define a loss function (e.g., `CrossEntropyLoss` for classification).
+ * 4. Choose an optimizer (e.g., `SGD`, `Adam`).
+ * 5. Training loop:
+ *    - Forward pass → compute predictions.
+ *    - Compute loss.
+ *    - Zero gradients: `optimizer.zero_grad()`.
+ *    - Backward pass: `loss.backward()` (calculate gradients).
+ *    - Optimizer step: `optimizer.step()` (update weights).
+ *
+ * --------------------------------------------------------------------------
+ * SECTION 4: THEORY SIMPLIFIED
+ * --------------------------------------------------------------------------
+ * 5. Gradients:
+ *    - Represent slope of loss with respect to parameters.
+ *    - Tracking gradients: tells PyTorch to store computation history.
+ *    - Resetting gradients: prevents old values from accumulating.
+ *
+ * 6. Layers & Activations:
+ *    - Linear: Weighted sum of inputs + bias.
+ *    - ReLU: Non-linear activation, sets negatives to 0.
+ *    - Sigmoid: Maps values to (0,1).
+ *    - Softmax: Converts logits to probabilities that sum to 1.
+ *
+ * 7. Loss Functions:
+ *    - Purpose: measure "how wrong" predictions are.
+ *    - CrossEntropyLoss: For classification (probabilities).
+ *    - MSELoss: For regression (continuous outputs).
+ *
+ * 8. Optimizers:
+ *    - Purpose: adjust weights to reduce loss.
+ *    - SGD: moves weights in opposite direction of gradient.
+ *    - Adam: adaptive learning rates per parameter.
+ *
+ * 9. Forward & Backward:
+ *    - forward(): defines how input becomes output.
+ *    - backward(): computes gradients using chain rule.
+ *
+ * --------------------------------------------------------------------------
+ * SECTION 5: EXAMPLE CODE
+ * --------------------------------------------------------------------------
+ * @code
+ * import torch
+ * import torch.nn as nn
+ * import torch.optim as optim
+ *
+ * # Example model
+ * class Net(nn.Module):
+ *     def __init__(self):
+ *         super(Net, self).__init__()
+ *         self.fc1 = nn.Linear(784, 128)  # Fully connected layer
+ *         self.relu = nn.ReLU()
+ *         self.fc2 = nn.Linear(128, 10)   # Output for 10 classes
+ *     
+ *     def forward(self, x):
+ *         x = self.relu(self.fc1(x))
+ *         x = self.fc2(x)
+ *         return x
+ *
+ * model = Net()
+ * criterion = nn.CrossEntropyLoss()
+ * optimizer = optim.Adam(model.parameters(), lr=0.001)
+ *
+ * # Dummy training loop
+ * for epoch in range(2):
+ *     optimizer.zero_grad()
+ *     outputs = model(torch.randn(64, 784))
+ *     loss = criterion(outputs, torch.randint(0, 10, (64,)))
+ *     loss.backward()
+ *     optimizer.step()
+ * @endcode
+ *
+ * --------------------------------------------------------------------------
+ * END OF DOCUMENT
+ */
